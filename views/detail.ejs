@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <title><%= question.title %></title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+  </head>
+  <body>
+    <form id="question-edit" action="/detail/<%= question.id %>/edit" method="post">
+      <h1 id="question-title"><%= question.title %></h1>
+      <p id="edit-title-row" hidden>
+        <label for="edit-title">質問タイトル</label>
+        <input id="edit-title" name="title" type="text" value="<%= question.title %>" required>
+      </p>
+      <p><%= question.createdAt.toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' }) %></p>
+      <p id="question-content"><%= question.content %></p>
+      <p id="edit-content-row" hidden>
+        <label for="edit-content">質問内容</label>
+        <textarea id="edit-content" name="content" required>
+<%= question.content %></textarea>
+      </p>
+      <p>投稿者名 <%= question.name %></p>
+      <p id="question-category">カテゴリ <%= question.category %></p>
+      <p id="edit-category-row" hidden>
+          <label for="edit-category">カテゴリ</label>
+          <select id="edit-category" name="category" required>
+            <% for (const category of categories) { %>
+              <option value="<%= category %>"<% if (question.category === category) { %> selected<% } %>><%= category %></option>
+            <% } %>
+          </select>
+      </p>
+      <button id="start-edit" type="button">編集する</button>
+      <button id="delete-question" type="submit" form="question-delete">削除</button>
+      <div id="edit-actions" hidden>
+        <button type="submit">保存</button>
+        <button id="cancel-edit" type="button">キャンセル</button>
+      </div>
+    </form>
+    <form id="question-delete" action="/detail/<%= question.id %>/delete" method="post"></form>
+    <p><a href="/">ホームに戻る</a></p>
+
+    <form id="answer" action="/detail/<%=question.id%>/answer" method="post">
+      <p>
+        <label for="content">回答</label>
+        <textarea id="content" name="content" required></textarea>
+      </p>
+      <p>
+        <label for="name">回答者名</label>
+        <input id="name" name="name" type="text" required>
+      </p>
+      <button type="submit">回答を投稿</button>
+    </form>    
+
+    <% for (let i = 0; i < question.answers.length; i++) { %>
+      <div class="card">
+        <p>回答内容 <%= question.answers[i].content %></p>
+        <p>回答者名 <%= question.answers[i].name %></p>
+      </div>
+    <% } %>    
+
+    <script>
+      const form = document.getElementById('question-edit');
+      const startEdit = document.getElementById('start-edit');
+      const displayFields = form.querySelectorAll('#question-title, #question-content, #question-category, #start-edit, #delete-question');
+      const editFields = form.querySelectorAll('#edit-title-row, #edit-content-row, #edit-category-row, #edit-actions');
+
+      function setEditing(editing) {
+        displayFields.forEach(field => { field.hidden = editing; });
+        editFields.forEach(field => { field.hidden = !editing; });
+      }
+
+      startEdit.addEventListener('click', function() {
+        setEditing(true);
+        document.getElementById('edit-title').focus();
+      });
+
+      document.getElementById('cancel-edit').addEventListener('click', function() {
+        form.reset();
+        setEditing(false);
+        startEdit.focus();
+      });
+
+      document.getElementById('question-delete').addEventListener('submit', function(event) {
+        if (!window.confirm('この質問と紐づく回答を削除しますか？')) {
+          event.preventDefault();
+        }
+      });
+    </script>
+  </body>
+</html>

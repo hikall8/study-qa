@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <title>質問の検索結果</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+  </head>
+  <body>
+    <h1>質問の検索結果</h1>
+    <p>「<%= keyword %>」の検索結果 (<%= questions.length %>件)</p>
+
+    <% if (questions.length === 0) { %>
+      <p>該当する質問はありません。</p>
+    <% } %>
+
+    <% for (let i = 0; i < questions.length; i++) { %>
+      <div class="card">
+        <h2><a href="/detail/<%= questions[i].id %>"><%= questions[i].title %></a></h2>
+        <p><%= questions[i].createdAt.toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' }) %></p>
+        <p><%= questions[i].content %></p>
+        <p>投稿者名 <%= questions[i].name %></p>
+        <p>カテゴリ <%= questions[i].category %></p>
+      </div>
+    <% } %>
+
+    <p><a href="/">ホームに戻る</a></p>
+  </body>
+</html>

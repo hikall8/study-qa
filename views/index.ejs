@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= title %></title>
+    <link rel='stylesheet' href='/stylesheets/style.css' />
+  </head>
+  <body>
+    <h1><%= title %></h1>
+    <form action="/search" method="POST">
+      <label for="keyword">キーワード検索</label>
+      <input id="keyword" type="text" name="keyword" required>
+      <button type="submit">検索</button>
+    </form>
+    <form action="/" method="post">
+      <p>
+        <label for="title">質問タイトル</label>
+        <input id="title" name="title" type="text" required>
+      </p>
+      <p>
+        <label for="content">質問内容</label>
+        <textarea id="content" name="content" required></textarea>
+      </p>
+      <p>
+        <label for="name">投稿者名</label>
+        <input id="name" name="name" type="text" required>
+      </p>
+      <p>
+        <label for="category">カテゴリ</label>
+        <select id="category" name="category" required>
+          <option value="">選択してください</option>
+          <% for (const category of categories) { %>
+            <option value="<%= category %>"><%= category %></option>
+          <% } %>
+        </select>
+      </p>
+      <button type="submit">質問を投稿</button>
+    </form>
+
+    <h2>質問一覧</h2>
+    <% for (let i = 0; i < questions.length; i++) { %>
+      <div class="card">
+        <h3><a href="/detail/<%= questions[i].id %>"><%= questions[i].title %></a></h3>
+        <p><%= questions[i].createdAt.toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' }) %></p>
+        <p><%= questions[i].content %></p>
+        <p><%= questions[i].name %></p>
+        <p><%= questions[i].category %></p>
+      </div>
+    <% } %>
+  </body>
+</html>
